@@ -16,7 +16,7 @@ const PinterestIcon = () => (
 
 const socials = [
   { name: "Instagram", url: "https://www.instagram.com/manejousselin", icon: <Instagram size={18} strokeWidth={1.5} /> },
-  { name: "TikTok", url: "https://www.tiktok.com/@manejousselin", icon: <TikTokIcon /> },
+  { name: "TikTok", url: "https://www.tiktok.com/@monsieurmane", icon: <TikTokIcon /> },
   { name: "YouTube", url: "https://www.youtube.com/@manejousselin", icon: <Youtube size={18} strokeWidth={1.5} /> },
   { name: "Pinterest", url: "https://www.pinterest.com/@manejousselin", icon: <PinterestIcon /> },
   { name: "WhatsApp", url: "https://wa.me/4915568580042", icon: <MessageCircle size={18} strokeWidth={1.5} /> },

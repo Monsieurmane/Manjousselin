@@ -23,7 +23,7 @@ const translations = {
       de: "Innenräume, visuelle Kommunikation und Herrenanzüge: drei Welten, eine kreative Vision, die Ihre Identität zum Ausdruck bringt.",
     },
     cta1: { fr: "Prendre Rendez-vous", en: "Book a Consultation", de: "Beratung buchen" },
-    cta2: { fr: "Nos Compétences", en: "Our Skills", de: "Unsere Kompetenzen" },
+    cta2: { fr: "Nos Inspirations", en: "Our Inspirations", de: "Unsere Inspirationen" },
   },
   services: {
     subtitle: { fr: "Trois univers, une même exigence", en: "Three worlds, one standard of excellence", de: "Drei Welten, ein Anspruch" },
@@ -69,49 +69,6 @@ const translations = {
           { fr: "Choix des coupes, tissus et couleurs", en: "Selection of cuts, fabrics and colours", de: "Auswahl von Schnitten, Stoffen und Farben" },
           { fr: "Harmonisation de la silhouette et des accessoires", en: "Coordinating silhouettes and accessories", de: "Abstimmung von Silhouette und Accessoires" },
         ],
-      },
-    ],
-  },
-  portfolio: {
-    subtitle: { fr: "Portfolio", en: "Portfolio", de: "Portfolio" },
-    title: { fr: "Nos", en: "Our", de: "Unsere" },
-    titleHighlight: { fr: "Compétences", en: "Skills", de: "Kompetenzen" },
-    items: [
-      {
-        title: { fr: "Villa Ngor", en: "Villa Ngor", de: "Villa Ngor" },
-        category: { fr: "Résidentiel", en: "Residential", de: "Wohnbau" },
-        description: {
-          fr: "Une villa contemporaine surplombant l'océan, mêlant matériaux locaux et design moderne.",
-          en: "A contemporary villa overlooking the ocean, blending local materials and modern design.",
-          de: "Eine zeitgenössische Villa mit Meerblick, die lokale Materialien und modernes Design vereint.",
-        },
-      },
-      {
-        title: { fr: "Hôtel Teranga", en: "Hotel Teranga", de: "Hotel Teranga" },
-        category: { fr: "Hôtellerie", en: "Hospitality", de: "Hotellerie" },
-        description: {
-          fr: "Rénovation complète d'un hôtel-boutique au cœur du Plateau, Dakar.",
-          en: "Complete renovation of a boutique hotel in the heart of Plateau, Dakar.",
-          de: "Komplettrenovierung eines Boutique-Hotels im Herzen von Plateau, Dakar.",
-        },
-      },
-      {
-        title: { fr: "Appartement Almadies", en: "Almadies Apartment", de: "Apartment Almadies" },
-        category: { fr: "Résidentiel", en: "Residential", de: "Wohnbau" },
-        description: {
-          fr: "Un penthouse minimaliste avec des finitions en marbre et bois tropical.",
-          en: "A minimalist penthouse with marble and tropical wood finishes.",
-          de: "Ein minimalistisches Penthouse mit Marmor- und Tropenholzoberflächen.",
-        },
-      },
-      {
-        title: { fr: "Bureau Saly", en: "Saly Office", de: "Büro Saly" },
-        category: { fr: "Commercial", en: "Commercial", de: "Gewerbe" },
-        description: {
-          fr: "Espace de coworking haut de gamme alliant productivité et élégance.",
-          en: "High-end coworking space combining productivity and elegance.",
-          de: "Gehobener Coworking-Space, der Produktivität und Eleganz vereint.",
-        },
       },
     ],
   },

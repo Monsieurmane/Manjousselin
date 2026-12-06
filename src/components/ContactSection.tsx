@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, Send } from "lucide-react";
+import { Mail, Phone, Send, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -50,6 +50,7 @@ export const ContactSection = () => {
               {[
                 { icon: Mail, text: "consult@manejousselin.com" },
                 { icon: Phone, text: "+49 155 68 58 00 42" },
+                { icon: MapPin, text: "Parcelles Assainies, Unit 26, Dakar" },
               ].map((item) => (
                 <div key={item.text} className="flex items-center gap-4">
                   <item.icon size={18} strokeWidth={1} className="text-primary" />

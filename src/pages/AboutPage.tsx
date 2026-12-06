@@ -7,7 +7,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import founderImg from "@/assets/founder-portrait.jpg";
 
 const statIcons = [Award, Users, Clock, MapPin];
-const statValues = ["20+", "20+", "6", "1"];
+const statValues = ["20+", "20+", "7", "1"];
 
 const AboutPage = () => {
   const { lang, t } = useLanguage();
@@ -15,19 +15,19 @@ const AboutPage = () => {
 
   const bioText = {
     fr: [
-      "Je suis le fondateur de Manejousselin, MAISON DE DESIGN fondé à Hambourg, en Allemagne. Passionné par l'art de transformer les espaces, j'ai consacré plus de six années à perfectionner mon expertise dans la conception d'intérieurs qui allient élégance contemporaine et richesse culturelle.",
+      "Je suis le fondateur de Manejousselin, MAISON DE DESIGN fondé à Hambourg, en Allemagne. Passionné par l'art de transformer les espaces, j'ai consacré plus de sept années à perfectionner mon expertise dans la conception d'intérieurs qui allient élégance contemporaine et richesse culturelle.",
       "Mon parcours m'a conduit de Hambourg à Dakar, où j'ai établi notre bureau au Sénégal. Cette double perspective européenne et africaine nourrit une approche unique du design, puisant dans les traditions sénégalaises tout en embrassant les tendances internationales.",
       "Spécialisé en céramique et aménagement d'espaces, je mets un point d'honneur à allier savoir-faire artisanal et design contemporain. Chaque détail, du choix des carreaux à l'agencement des volumes, est pensé pour sublimer votre cadre de vie et créer des intérieurs qui reflètent véritablement votre identité.",
       "Avec plus de 20 projets réalisés et autant de clients satisfaits, ma mission reste la même : transformer chaque espace en une expérience sensorielle unique, où fonctionnalité et esthétique se rencontrent harmonieusement.",
     ],
     en: [
-      "I am the founder of Manejousselin, an interior design consultancy founded in Hamburg, Germany. Passionate about the art of transforming spaces, I have dedicated over six years to perfecting my expertise in designing interiors that combine contemporary elegance with cultural richness.",
+      "I am the founder of Manejousselin, an interior design consultancy founded in Hamburg, Germany. Passionate about the art of transforming spaces, I have dedicated over seven years to perfecting my expertise in designing interiors that combine contemporary elegance with cultural richness.",
       "My journey has taken me from Hamburg to Dakar, where I established our office in Senegal. This dual European and African perspective fuels a unique approach to design, drawing from Senegalese traditions while embracing international trends.",
       "Specializing in ceramics and space planning, I pride myself on combining artisanal craftsmanship with contemporary design. Every detail, from tile selection to volume arrangement, is designed to elevate your living space and create interiors that truly reflect your identity.",
       "With over 20 completed projects and just as many satisfied clients, my mission remains the same: to transform every space into a unique sensory experience, where functionality and aesthetics meet harmoniously.",
     ],
     de: [
-      "Ich bin der Gründer von Manejousselin, einer Innenarchitekturberatung mit Sitz in Hamburg, Deutschland. Leidenschaftlich für die Kunst der Raumgestaltung, habe ich über sechs Jahre damit verbracht, meine Expertise in der Gestaltung von Innenräumen zu perfektionieren, die zeitgenössische Eleganz mit kulturellem Reichtum verbinden.",
+      "Ich bin der Gründer von Manejousselin, einer Innenarchitekturberatung mit Sitz in Hamburg, Deutschland. Leidenschaftlich für die Kunst der Raumgestaltung, habe ich über sieben Jahre damit verbracht, meine Expertise in der Gestaltung von Innenräumen zu perfektionieren, die zeitgenössische Eleganz mit kulturellem Reichtum verbinden.",
       "Mein Weg hat mich von Hamburg nach Dakar geführt, wo ich unser Büro im Senegal aufgebaut habe. Diese doppelte europäische und afrikanische Perspektive nährt einen einzigartigen Designansatz, der aus senegalesischen Traditionen schöpft und gleichzeitig internationale Trends aufgreift.",
       "Spezialisiert auf Keramik und Raumgestaltung, lege ich großen Wert darauf, handwerkliches Können mit zeitgenössischem Design zu verbinden. Jedes Detail, von der Fliesenauswahl bis zur Raumaufteilung, ist darauf ausgelegt, Ihren Lebensraum zu veredeln und Innenräume zu schaffen, die Ihre Identität widerspiegeln.",
       "Mit über 20 abgeschlossenen Projekten und ebenso vielen zufriedenen Kunden bleibt meine Mission dieselbe: jeden Raum in ein einzigartiges sensorisches Erlebnis zu verwandeln, in dem Funktionalität und Ästhetik harmonisch aufeinandertreffen.",

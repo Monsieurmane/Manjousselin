@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowDown } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useState, useEffect } from "react";
 import hero1 from "@/assets/hero-1.png";
@@ -88,12 +89,12 @@ export const HeroSection = () => {
           >
             {h.cta1[lang]}
           </a>
-          <a
-            href="#realisations"
+          <Link
+            to="/inspirations"
             className="px-6 sm:px-10 py-3 sm:py-4 border border-foreground/30 text-foreground font-body text-[10px] sm:text-xs tracking-[0.2em] uppercase hover:border-primary hover:text-primary transition-all duration-300"
           >
             {h.cta2[lang]}
-          </a>
+          </Link>
         </motion.div>
 
         <motion.div

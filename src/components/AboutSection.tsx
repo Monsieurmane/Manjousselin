@@ -3,7 +3,7 @@ import { Award, Users, Clock, MapPin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const statIcons = [Award, Users, Clock, MapPin];
-const statValues = ["20+", "20+", "6", "1"];
+const statValues = ["20+", "20+", "7", "1"];
 
 export const AboutSection = () => {
   const { lang, t } = useLanguage();
