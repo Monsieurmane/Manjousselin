@@ -15,29 +15,27 @@ const AboutPage = () => {
 
   const bioText = {
     fr: [
-      "Je suis Moussa Mane, fondateur de Manejousselin — MAISON DE DESIGN, une Maison du design fondée à Hambourg et établie à Dakar. Mon regard relie trois univers : les revêtements de sol et le design d’intérieur, le design graphique axé sur la publicité et le stylisme de costumes pour hommes.",
-      "J’ai suivi des études en graphisme et en design de produit. Cette formation nourrit une approche attentive aux formes, aux matières et à la manière dont chaque création exprime une identité, qu’il s’agisse d’un espace, d’une image ou d’une silhouette.",
-      "Je travaille comme conseiller en costumes pour hommes, graphiste spécialisé dans l’utilisation de l’intelligence artificielle et expert en carrelage et revêtements de sol. Je mets ces compétences au service d’un accompagnement personnalisé, de l’intention créative aux choix concrets.",
-      "Mon expérience professionnelle comprend le conseil en costumes pour hommes chez ANSON’S et LADAGE OELKE, ainsi qu’une expérience dans les revêtements de sol chez IPERCERAMICA. Ces parcours complémentaires ont affiné mon sens du détail, des matériaux et du conseil.",
-      "De Hambourg à Dakar, je fais dialoguer les influences européennes et africaines. Avec plus de six années d’expérience et plus de 20 projets réalisés, ma mission est de donner forme à votre vision avec cohérence, personnalité et élégance.",
+      "Je suis le fondateur de Manejousselin, MAISON DE DESIGN fondé à Hambourg, en Allemagne. Passionné par l'art de transformer les espaces, j'ai consacré plus de six années à perfectionner mon expertise dans la conception d'intérieurs qui allient élégance contemporaine et richesse culturelle.",
+      "Mon parcours m'a conduit de Hambourg à Dakar, où j'ai établi notre bureau au Sénégal. Cette double perspective européenne et africaine nourrit une approche unique du design, puisant dans les traditions sénégalaises tout en embrassant les tendances internationales.",
+      "Spécialisé en céramique et aménagement d'espaces, je mets un point d'honneur à allier savoir-faire artisanal et design contemporain. Chaque détail, du choix des carreaux à l'agencement des volumes, est pensé pour sublimer votre cadre de vie et créer des intérieurs qui reflètent véritablement votre identité.",
+      "Avec plus de 20 projets réalisés et autant de clients satisfaits, ma mission reste la même : transformer chaque espace en une expérience sensorielle unique, où fonctionnalité et esthétique se rencontrent harmonieusement.",
     ],
     en: [
-      "I am Moussa Mane, founder of Manejousselin — MAISON DE DESIGN, a multidisciplinary design house founded in Hamburg with an office in Dakar. My perspective connects three worlds: flooring and interior design, advertising-focused graphic design and men’s suit styling.",
-      "I studied graphic design and product design. This education informs an approach attentive to shapes, materials and the way each creation expresses an identity, whether it is a space, an image or a silhouette.",
-      "I work as a men’s suit advisor, a graphic designer specializing in artificial intelligence and a tile and flooring expert. I bring these skills together to offer personalized guidance, from creative intent to practical choices.",
-      "My previous professional experience includes men’s suit advice at ANSON’S and LADAGE OELKE, as well as flooring experience at IPERCERAMICA. These complementary experiences refined my eye for detail, materials and personal advice.",
-      "From Hamburg to Dakar, I bring European and African influences into dialogue. With over six years of experience and more than 20 completed projects, my mission is to bring your vision to life with coherence, personality and elegance.",
+      "I am the founder of Manejousselin, an interior design consultancy founded in Hamburg, Germany. Passionate about the art of transforming spaces, I have dedicated over six years to perfecting my expertise in designing interiors that combine contemporary elegance with cultural richness.",
+      "My journey has taken me from Hamburg to Dakar, where I established our office in Senegal. This dual European and African perspective fuels a unique approach to design, drawing from Senegalese traditions while embracing international trends.",
+      "Specializing in ceramics and space planning, I pride myself on combining artisanal craftsmanship with contemporary design. Every detail, from tile selection to volume arrangement, is designed to elevate your living space and create interiors that truly reflect your identity.",
+      "With over 20 completed projects and just as many satisfied clients, my mission remains the same: to transform every space into a unique sensory experience, where functionality and aesthetics meet harmoniously.",
     ],
     de: [
-      "Ich bin Moussa Mane, Gründer von Manejousselin — MAISON DE DESIGN, einem multidisziplinären Designhaus, das in Hamburg gegründet wurde und ein Büro in Dakar hat. Mein Blick verbindet drei Welten: Bodenbeläge und Raumgestaltung, Grafikdesign für Werbung und Stilberatung für Herrenanzüge.",
-      "Ich habe Grafikdesign und Produktdesign studiert. Diese Ausbildung prägt einen Ansatz, der Formen, Materialien und die Art berücksichtigt, wie jede Gestaltung eine Identität ausdrückt — ob Raum, Bild oder Silhouette.",
-      "Ich arbeite als Berater für Herrenanzüge, als auf künstliche Intelligenz spezialisierter Grafikdesigner und als Experte für Fliesen und Bodenbeläge. Diese Kompetenzen verbinde ich zu einer individuellen Begleitung, von der kreativen Idee bis zu konkreten Entscheidungen.",
-      "Zu meinen früheren beruflichen Erfahrungen gehören die Beratung zu Herrenanzügen bei ANSON’S und LADAGE OELKE sowie die Arbeit im Bereich Bodenbeläge bei IPERCERAMICA. Diese ergänzenden Erfahrungen haben meinen Blick für Details, Materialien und persönliche Beratung geschärft.",
-      "Von Hamburg bis Dakar bringe ich europäische und afrikanische Einflüsse zusammen. Mit über sechs Jahren Erfahrung und mehr als 20 abgeschlossenen Projekten möchte ich Ihrer Vision mit Stimmigkeit, Persönlichkeit und Eleganz Gestalt geben.",
+      "Ich bin der Gründer von Manejousselin, einer Innenarchitekturberatung mit Sitz in Hamburg, Deutschland. Leidenschaftlich für die Kunst der Raumgestaltung, habe ich über sechs Jahre damit verbracht, meine Expertise in der Gestaltung von Innenräumen zu perfektionieren, die zeitgenössische Eleganz mit kulturellem Reichtum verbinden.",
+      "Mein Weg hat mich von Hamburg nach Dakar geführt, wo ich unser Büro im Senegal aufgebaut habe. Diese doppelte europäische und afrikanische Perspektive nährt einen einzigartigen Designansatz, der aus senegalesischen Traditionen schöpft und gleichzeitig internationale Trends aufgreift.",
+      "Spezialisiert auf Keramik und Raumgestaltung, lege ich großen Wert darauf, handwerkliches Können mit zeitgenössischem Design zu verbinden. Jedes Detail, von der Fliesenauswahl bis zur Raumaufteilung, ist darauf ausgelegt, Ihren Lebensraum zu veredeln und Innenräume zu schaffen, die Ihre Identität widerspiegeln.",
+      "Mit über 20 abgeschlossenen Projekten und ebenso vielen zufriedenen Kunden bleibt meine Mission dieselbe: jeden Raum in ein einzigartiges sensorisches Erlebnis zu verwandeln, in dem Funktionalität und Ästhetik harmonisch aufeinandertreffen.",
     ],
   };
 
-  const experienceTitle = { fr: "Expériences professionnelles", en: "Professional experience", de: "Berufliche Erfahrung" };
+  const experienceTitle = { fr: "Expériences", en: "Experience", de: "Erfahrungen" };
+
   const experiences = [
     {
       company: "ANSON’S",
@@ -61,9 +59,9 @@ const AboutPage = () => {
 
   const founderName = "Moussa Mane";
   const founderRole = {
-    fr: "Fondateur · Design, image & style",
-    en: "Founder · Design, imagery & style",
-    de: "Gründer · Design, Bild & Stil",
+    fr: "Fondateur & Designer d'Intérieur",
+    en: "Founder & Interior Designer",
+    de: "Gründer & Innenarchitekt",
   };
 
   return (
@@ -153,6 +151,23 @@ const AboutPage = () => {
                   </a>
                 </div>
               </div>
+
+              {/* Experience */}
+              <div className="mt-8 text-center lg:text-left">
+                <p className="font-body text-[10px] md:text-xs tracking-[0.3em] uppercase text-primary mb-4">
+                  {experienceTitle[lang]}
+                </p>
+                <div className="space-y-3">
+                  {experiences.map((experience) => (
+                    <p
+                      key={experience.company}
+                      className="font-body text-[10px] md:text-xs text-muted-foreground leading-relaxed"
+                    >
+                      {experience.company} — {experience.role[lang]}
+                    </p>
+                  ))}
+                </div>
+              </div>
             </motion.div>
 
             {/* Bio text */}
@@ -171,20 +186,6 @@ const AboutPage = () => {
                   {paragraph}
                 </p>
               ))}
-
-              <div className="border-t border-border pt-8">
-                <h2 className="font-heading text-xl md:text-2xl text-foreground mb-6">
-                  {experienceTitle[lang]}
-                </h2>
-                <dl className="space-y-5">
-                  {experiences.map((experience) => (
-                    <div key={experience.company}>
-                      <dt className="font-body text-xs tracking-[0.1em] text-primary">{experience.company}</dt>
-                      <dd className="mt-1 font-body text-xs md:text-sm text-muted-foreground leading-relaxed">{experience.role[lang]}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
 
               <a
                 href="https://wa.me/4915568580042?text=Bonjour%20Mane%20Josselin%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20vos%20services."

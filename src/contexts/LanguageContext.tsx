@@ -117,8 +117,8 @@ const translations = {
   },
   about: {
     subtitle: { fr: "À propos", en: "About", de: "Über uns" },
-    title: { fr: "Une Maison du", en: "A House of", de: "Ein Haus für" },
-    titleHighlight: { fr: "design", en: "Design", de: "Design" },
+    title: { fr: "L'Excellence du", en: "The Excellence of", de: "Die Exzellenz des" },
+    titleHighlight: { fr: "Design Africain", en: "African Design", de: "Afrikanischen Designs" },
     p1: {
       fr: "Fondée à Hambourg et établie à Dakar, MAISON DE DESIGN — Manejousselin réunit trois univers : les revêtements de sol et le design d’intérieur, le design graphique publicitaire et le stylisme de costumes pour hommes. Un même sens du détail relie les espaces, les images et les silhouettes.",
       en: "Founded in Hamburg with an office in Dakar, MAISON DE DESIGN — Manejousselin brings together three worlds: flooring and interior design, advertising-focused graphic design and men’s suit styling. One shared attention to detail connects spaces, images and silhouettes.",
