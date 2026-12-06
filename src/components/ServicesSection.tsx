@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
-import { Eye, Palette, Boxes, Ruler, Lamp, Handshake } from "lucide-react";
+import { Layers, Palette, Shirt } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const icons = [Eye, Palette, Boxes, Ruler, Lamp, Handshake];
+const icons = [Layers, Palette, Shirt];
 
 const container = {
   hidden: {},
@@ -42,7 +42,7 @@ export const ServicesSection = () => {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-border"
         >
           {s.items.map((svc, i) => {
             const Icon = icons[i];
@@ -61,6 +61,14 @@ export const ServicesSection = () => {
                 <p className="font-body text-xs md:text-sm text-muted-foreground leading-relaxed font-light">
                   {svc.description[lang]}
                 </p>
+                <ul className="mt-6 space-y-3 border-t border-border pt-6">
+                  {svc.offerings.map((offering) => (
+                    <li key={offering.fr} className="flex gap-3 font-body text-xs text-muted-foreground leading-relaxed">
+                      <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
+                      <span>{offering[lang]}</span>
+                    </li>
+                  ))}
+                </ul>
               </motion.div>
             );
           })}
