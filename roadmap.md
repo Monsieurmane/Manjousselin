@@ -3,3 +3,5 @@
 - [x] Enrich the About page with studies and previous professional experience in FR/EN/DE.
 - [x] Verify the home and About pages on desktop/mobile.
 - [x] Add the first HFBK lamp designs to the Products page and a "coming soon" note for empty categories.
+
+- [x] Add the supplied 2027 tile trends study and three illustrations to Research; verify the article in FR/EN/DE.
