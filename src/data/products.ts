@@ -1,3 +1,7 @@
+import lampeDuo from "@/assets/products/lampe-duo.jpg.asset.json";
+import lampeSalon from "@/assets/products/lampe-salon.jpg.asset.json";
+import lampeStudio from "@/assets/products/lampe-studio.jpg.asset.json";
+
 export type Lang = "fr" | "en" | "de";
 export type L10n = Record<Lang, string>;
 
@@ -10,6 +14,8 @@ export interface Product {
   description: L10n;
   /** Leave undefined to display a "Prix sur demande" button */
   price?: string;
+  /** Small label shown over the photo, e.g. the origin of the piece */
+  tag?: L10n;
 }
 
 export interface ProductCategory {
@@ -115,21 +121,66 @@ export const productCategories: ProductCategory[] = [
   },
 ];
 
-const placeholderDesc: L10n = {
-  fr: "Sélection curatée — photos et détails à venir.",
-  en: "Curated selection — photos and details coming soon.",
-  de: "Kuratierte Auswahl — Fotos und Details folgen.",
+const hfbkTag: L10n = {
+  fr: "Étude HFBK Hamburg",
+  en: "HFBK Hamburg study",
+  de: "Studie HFBK Hamburg",
 };
 
 /**
  * Product list. Add real products here; set `image` once your photos are ready.
- * Until then each subcategory shows an elegant placeholder card.
+ * Categories without any product show a "coming soon" note on the page.
  */
-export const products: Product[] = productCategories.flatMap((cat) =>
-  cat.subcategories.map((sub, i) => ({
-    id: `${cat.id}-${i}`,
-    category: cat.id,
-    name: sub,
-    description: placeholderDesc,
-  })),
-);
+export const products: Product[] = [
+  {
+    id: "eclairage-duo",
+    category: "eclairage",
+    image: lampeDuo.url,
+    tag: hfbkTag,
+    name: {
+      fr: "Lampe Cylindre N°1 — Duo",
+      en: "Cylinder Lamp No. 1 — Duo",
+      de: "Zylinderleuchte Nr. 1 — Duo",
+    },
+    description: {
+      fr: "Deux cylindres de verre posés sur un socle de bois massif, ampoule à filament. Première étude menée pendant mes études à la HFBK Hamburg.",
+      en: "Two glass cylinders on a solid wood base, filament bulb. First study made while studying at the HFBK Hamburg.",
+      de: "Zwei Glaszylinder auf einem Sockel aus Massivholz, Fadenlampe. Erste Studie während meines Studiums an der HFBK Hamburg.",
+    },
+  },
+  {
+    id: "eclairage-nomade",
+    category: "eclairage",
+    image: lampeStudio.url,
+    tag: hfbkTag,
+    name: {
+      fr: "Lampe Cylindre N°2 — Nomade",
+      en: "Cylinder Lamp No. 2 — Nomad",
+      de: "Zylinderleuchte Nr. 2 — Nomade",
+    },
+    description: {
+      fr: "Version nomade du cylindre : verre clair, base de bois tourné, lumière ambrée. Pièce façonnée à la main.",
+      en: "The nomad version of the cylinder: clear glass, turned wood base, amber light. A hand-made piece.",
+      de: "Die mobile Version des Zylinders: klares Glas, gedrechseltes Holz, bernsteinfarbenes Licht. Ein handgefertigtes Stück.",
+    },
+  },
+  {
+    id: "eclairage-salon",
+    category: "eclairage",
+    image: lampeSalon.url,
+    tag: hfbkTag,
+    name: {
+      fr: "Lampe Cylindre N°3 — Salon",
+      en: "Cylinder Lamp No. 3 — Living Room",
+      de: "Zylinderleuchte Nr. 3 — Wohnzimmer",
+    },
+    description: {
+      fr: "La même silhouette posée dans un salon : le filament diffuse une lumière basse et feutrée sur le verre et le bois.",
+      en: "The same silhouette placed in a living room: the filament casts a low, soft glow over glass and wood.",
+      de: "Dieselbe Silhouette im Wohnzimmer: Der Faden wirft ein gedämpftes, warmes Licht auf Glas und Holz.",
+    },
+  },
+];
+
+/** Categories that already have at least one product. */
+export const categoriesWithProducts = new Set(products.map((p) => p.category));
