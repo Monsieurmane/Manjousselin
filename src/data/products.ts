@@ -10,6 +10,8 @@ export interface Product {
   category: string;
   /** Optional image path — add your own photo later, e.g. import img from "@/assets/products/xxx.jpg" */
   image?: string;
+  /** Extra photos of the same piece, shown as thumbnails under the cover */
+  gallery?: string[];
   name: L10n;
   description: L10n;
   /** Leave undefined to display a "Prix sur demande" button */
@@ -133,51 +135,20 @@ const hfbkTag: L10n = {
  */
 export const products: Product[] = [
   {
-    id: "eclairage-duo",
-    category: "eclairage",
-    image: lampeDuo.url,
-    tag: hfbkTag,
-    name: {
-      fr: "Lampe Cylindre N°1 — Duo",
-      en: "Cylinder Lamp No. 1 — Duo",
-      de: "Zylinderleuchte Nr. 1 — Duo",
-    },
-    description: {
-      fr: "Deux cylindres de verre posés sur un socle de bois massif, ampoule à filament. Première étude menée pendant mes études à la HFBK Hamburg.",
-      en: "Two glass cylinders on a solid wood base, filament bulb. First study made while studying at the HFBK Hamburg.",
-      de: "Zwei Glaszylinder auf einem Sockel aus Massivholz, Fadenlampe. Erste Studie während meines Studiums an der HFBK Hamburg.",
-    },
-  },
-  {
-    id: "eclairage-nomade",
-    category: "eclairage",
-    image: lampeStudio.url,
-    tag: hfbkTag,
-    name: {
-      fr: "Lampe Cylindre N°2 — Nomade",
-      en: "Cylinder Lamp No. 2 — Nomad",
-      de: "Zylinderleuchte Nr. 2 — Nomade",
-    },
-    description: {
-      fr: "Version nomade du cylindre : verre clair, base de bois tourné, lumière ambrée. Pièce façonnée à la main.",
-      en: "The nomad version of the cylinder: clear glass, turned wood base, amber light. A hand-made piece.",
-      de: "Die mobile Version des Zylinders: klares Glas, gedrechseltes Holz, bernsteinfarbenes Licht. Ein handgefertigtes Stück.",
-    },
-  },
-  {
-    id: "eclairage-salon",
+    id: "eclairage-hfbk",
     category: "eclairage",
     image: lampeSalon.url,
+    gallery: [lampeSalon.url, lampeDuo.url, lampeStudio.url],
     tag: hfbkTag,
     name: {
-      fr: "Lampe Cylindre N°3 — Salon",
-      en: "Cylinder Lamp No. 3 — Living Room",
-      de: "Zylinderleuchte Nr. 3 — Wohnzimmer",
+      fr: "Lampe Cylindre — Série HFBK",
+      en: "Cylinder Lamp — HFBK Series",
+      de: "Zylinderleuchte — HFBK-Serie",
     },
     description: {
-      fr: "La même silhouette posée dans un salon : le filament diffuse une lumière basse et feutrée sur le verre et le bois.",
-      en: "The same silhouette placed in a living room: the filament casts a low, soft glow over glass and wood.",
-      de: "Dieselbe Silhouette im Wohnzimmer: Der Faden wirft ein gedämpftes, warmes Licht auf Glas und Holz.",
+      fr: "Un seul et même projet : un cylindre de verre sur son socle de bois tourné, ampoule à filament. Une étude menée pendant mes études à la HFBK Hamburg, photographiée en situation — posée dans un salon, en duo, en version nomade.",
+      en: "One and the same project: a glass cylinder on its turned wood base, filament bulb. A study made while studying at the HFBK Hamburg, photographed in situation — placed in a living room, as a duo, as a nomad version.",
+      de: "Ein und dasselbe Projekt: ein Glaszylinder auf einem Sockel aus gedrechseltem Holz, Fadenlampe. Eine Studie während meines Studiums an der HFBK Hamburg, in Situationen fotografiert — im Wohnzimmer, als Duo, als mobile Version.",
     },
   },
 ];

@@ -2,7 +2,12 @@ import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ImageIcon, MessageCircle, Sparkles } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { productCategories, products, categoriesWithProducts } from "@/data/products";
+import {
+  productCategories,
+  products,
+  categoriesWithProducts,
+  type Product,
+} from "@/data/products";
 
 const WHATSAPP = "4915568580042";
 
@@ -65,6 +70,94 @@ const ComingSoon = ({ categories }: { categories?: string[] }) => {
   );
 };
 
+const ProductCard = ({ p, index }: { p: Product; index: number }) => {
+  const { lang } = useLanguage();
+  const shots = p.gallery && p.gallery.length > 1 ? p.gallery : [];
+  const [shot, setShot] = useState(0);
+  const cover = shots[shot] ?? p.image;
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.5, delay: (index % 8) * 0.04 }}
+      className="group border border-border bg-background hover:border-primary/40 transition-colors duration-500 flex flex-col"
+    >
+      {/* Image slot */}
+      <div className="aspect-[4/5] bg-secondary/40 flex flex-col items-center justify-center gap-2 overflow-hidden relative">
+        {cover ? (
+          <img
+            key={cover}
+            src={cover}
+            alt={p.name[lang]}
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+        ) : (
+          <>
+            <ImageIcon size={26} strokeWidth={1} className="text-primary/50" />
+            <span className="font-body text-[9px] tracking-[0.2em] uppercase text-muted-foreground">
+              {copy.soon[lang]}
+            </span>
+          </>
+        )}
+        {p.tag && (
+          <span className="absolute top-3 left-3 font-body text-[9px] tracking-[0.2em] uppercase text-primary-foreground bg-foreground/70 backdrop-blur-sm px-3 py-1.5">
+            {p.tag[lang]}
+          </span>
+        )}
+        {shots.length > 1 && (
+          <span className="absolute bottom-3 right-3 font-body text-[9px] tracking-[0.2em] uppercase text-primary-foreground bg-foreground/60 backdrop-blur-sm px-2.5 py-1">
+            {shot + 1} / {shots.length}
+          </span>
+        )}
+      </div>
+
+      {/* Extra photos of the same piece */}
+      {shots.length > 1 && (
+        <div className="flex gap-2 px-5 pt-4 md:px-6">
+          {shots.map((s, i) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => setShot(i)}
+              aria-label={`${p.name[lang]} — ${i + 1}`}
+              aria-current={i === shot}
+              className={`h-12 w-12 md:h-14 md:w-14 overflow-hidden border transition-all duration-300 ${
+                i === shot
+                  ? "border-primary"
+                  : "border-border opacity-50 hover:opacity-100 hover:border-primary/50"
+              }`}
+            >
+              <img src={s} alt="" loading="lazy" className="w-full h-full object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="p-5 md:p-6 flex flex-col flex-1">
+        <h3 className="font-heading text-base md:text-lg text-foreground mb-2">{p.name[lang]}</h3>
+        <p className="font-body text-xs text-muted-foreground leading-relaxed font-light mb-4 flex-1">
+          {p.description[lang]}
+        </p>
+        <p className="font-body text-[11px] tracking-[0.15em] uppercase text-primary mb-4">
+          {p.price ?? copy.onRequest[lang]}
+        </p>
+        <a
+          href={waLink(`Bonjour Mane Josselin, je suis intéressé(e) par : ${p.name[lang]}.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 border border-primary/60 text-primary font-body text-[10px] tracking-[0.2em] uppercase py-2.5 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+        >
+          <MessageCircle size={13} strokeWidth={1.5} />
+          {copy.contact[lang]}
+        </a>
+      </div>
+    </motion.article>
+  );
+};
+
 export const ProductsGrid = () => {
   const { lang } = useLanguage();
   const [active, setActive] = useState<string>("all");
@@ -109,57 +202,7 @@ export const ProductsGrid = () => {
             {/* Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
               {list.map((p, i) => (
-                <motion.article
-                  key={p.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.5, delay: (i % 8) * 0.04 }}
-                  className="group border border-border bg-background hover:border-primary/40 transition-colors duration-500 flex flex-col"
-                >
-                  {/* Image slot */}
-                  <div className="aspect-[4/5] bg-secondary/40 flex flex-col items-center justify-center gap-2 overflow-hidden relative">
-                    {p.image ? (
-                      <img
-                        src={p.image}
-                        alt={p.name[lang]}
-                        loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
-                    ) : (
-                      <>
-                        <ImageIcon size={26} strokeWidth={1} className="text-primary/50" />
-                        <span className="font-body text-[9px] tracking-[0.2em] uppercase text-muted-foreground">
-                          {copy.soon[lang]}
-                        </span>
-                      </>
-                    )}
-                    {p.tag && (
-                      <span className="absolute top-3 left-3 font-body text-[9px] tracking-[0.2em] uppercase text-primary-foreground bg-foreground/70 backdrop-blur-sm px-3 py-1.5">
-                        {p.tag[lang]}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="p-5 md:p-6 flex flex-col flex-1">
-                    <h3 className="font-heading text-base md:text-lg text-foreground mb-2">{p.name[lang]}</h3>
-                    <p className="font-body text-xs text-muted-foreground leading-relaxed font-light mb-4 flex-1">
-                      {p.description[lang]}
-                    </p>
-                    <p className="font-body text-[11px] tracking-[0.15em] uppercase text-primary mb-4">
-                      {p.price ?? copy.onRequest[lang]}
-                    </p>
-                    <a
-                      href={waLink(`Bonjour Mane Josselin, je suis intéressé(e) par : ${p.name[lang]}.`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 border border-primary/60 text-primary font-body text-[10px] tracking-[0.2em] uppercase py-2.5 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-                    >
-                      <MessageCircle size={13} strokeWidth={1.5} />
-                      {copy.contact[lang]}
-                    </a>
-                  </div>
-                </motion.article>
+                <ProductCard key={p.id} p={p} index={i} />
               ))}
             </div>
 
