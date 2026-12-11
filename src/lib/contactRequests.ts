@@ -11,16 +11,10 @@ export const contactRequestSchema = z.object({
 
 export type ContactRequestInput = z.infer<typeof contactRequestSchema>;
 
+// Saving and email notifications happen server-side; visitors never read requests back.
 export async function saveContactRequest(input: ContactRequestInput) {
   const values = contactRequestSchema.parse(input);
-  // Do not select the inserted row: visitors deliberately have no read access.
-  const request = {
-    name: values.name as string,
-    email: values.email as string,
-    project_type: values.project_type as string,
-    message: values.message as string,
-    ...(values.phone ? { phone: values.phone } : {}),
-  };
-  const { error } = await supabase.from("contact_requests").insert(request);
+  const { data, error } = await supabase.functions.invoke("contact-request", { body: values });
   if (error) throw error;
+  if (!data?.saved) throw new Error("Save failed");
 }
