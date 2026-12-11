@@ -14,7 +14,13 @@ export type ContactRequestInput = z.infer<typeof contactRequestSchema>;
 export async function saveContactRequest(input: ContactRequestInput) {
   const values = contactRequestSchema.parse(input);
   // Do not select the inserted row: visitors deliberately have no read access.
-  const { phone, ...required } = values;
-  const { error } = await supabase.from("contact_requests").insert(phone ? { ...required, phone } : required);
+  const request = {
+    name: values.name as string,
+    email: values.email as string,
+    project_type: values.project_type as string,
+    message: values.message as string,
+    ...(values.phone ? { phone: values.phone } : {}),
+  };
+  const { error } = await supabase.from("contact_requests").insert(request);
   if (error) throw error;
 }
