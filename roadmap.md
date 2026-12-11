@@ -6,4 +6,4 @@
 
 - [x] Add the supplied 2027 tile trends study and three illustrations to Research; verify the article in FR/EN/DE.
 - [ ] Add protected MCP integrations for products, Research articles and materials, with browser-local companion tools; simple accounts without extra profiles selected, deferred while completing the new contact-form request.
-- [ ] Create insert-only contact_requests storage and connect the contact form; verify saving and blocked visitor reads.
+- [x] Create insert-only contact_requests storage and connect the contact form; verify saving and blocked visitor reads.
