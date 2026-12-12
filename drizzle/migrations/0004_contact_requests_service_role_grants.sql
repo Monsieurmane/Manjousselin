@@ -1,0 +1,1 @@
+GRANT SELECT, INSERT, UPDATE ON public.contact_requests TO service_role;

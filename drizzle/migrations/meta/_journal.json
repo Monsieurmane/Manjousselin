@@ -22,6 +22,20 @@
       "when": 1796995791090,
       "tag": "0002_validate_contact_request_inserts",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797036403120,
+      "tag": "0003_contact_request_email_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797036465386,
+      "tag": "0004_contact_requests_service_role_grants",
+      "breakpoints": true
     }
   ]
 }

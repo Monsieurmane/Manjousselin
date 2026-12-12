@@ -18,30 +18,54 @@ export type Database = {
         Row: {
           created_at: string
           email: string
+          email_attempts: number
           id: string
+          last_email_attempt_at: string | null
           message: string
           name: string
+          owner_email_error: string | null
+          owner_email_id: string | null
+          owner_email_status: string
           phone: string | null
           project_type: string
+          visitor_email_error: string | null
+          visitor_email_id: string | null
+          visitor_email_status: string
         }
         ComputedFields: never
         Insert: {
           created_at?: string
           email: string
+          email_attempts?: number
           id?: string
+          last_email_attempt_at?: string | null
           message: string
           name: string
+          owner_email_error?: string | null
+          owner_email_id?: string | null
+          owner_email_status?: string
           phone?: string | null
           project_type: string
+          visitor_email_error?: string | null
+          visitor_email_id?: string | null
+          visitor_email_status?: string
         }
         Update: {
           created_at?: string
           email?: string
+          email_attempts?: number
           id?: string
+          last_email_attempt_at?: string | null
           message?: string
           name?: string
+          owner_email_error?: string | null
+          owner_email_id?: string | null
+          owner_email_status?: string
           phone?: string | null
           project_type?: string
+          visitor_email_error?: string | null
+          visitor_email_id?: string | null
+          visitor_email_status?: string
         }
         Relationships: []
       }
