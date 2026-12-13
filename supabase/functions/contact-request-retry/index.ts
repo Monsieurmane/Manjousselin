@@ -6,18 +6,22 @@ import { z } from "npm:zod@3";
 import { deliverContactEmails } from "../_shared/contactEmails.ts";
 
 const Body = z.object({ id: z.string().uuid().optional(), limit: z.number().int().min(1).max(50).optional().default(20) });
+const headers = { ...corsHeaders, "Access-Control-Allow-Headers": `${corsHeaders["Access-Control-Allow-Headers"]}, x-retry-secret`, "Content-Type": "application/json" };
 const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  new Response(JSON.stringify(body), { status, headers });
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   const secret = Deno.env.get("CONTACT_RETRY_SECRET");
   if (!secret || req.headers.get("x-retry-secret") !== secret) return json({ error: "Unauthorized" }, 401);
   try {
-    const parsed = Body.safeParse(await req.json().catch(() => ({})));
+    const parsed = Body.safeParse(await req.json().catch(() => null));
     if (!parsed.success) return json({ error: parsed.error.flatten().fieldErrors }, 400);
-    const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const url = Deno.env.get("SUPABASE_URL");
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!url || !serviceKey) return json({ error: "Contact service is not configured" }, 503);
+    const supabase = createClient(url, serviceKey);
     let q = supabase.from("contact_requests")
       .select("id,name,email,phone,project_type,message,owner_email_status,visitor_email_status,email_attempts")
       .or("owner_email_status.neq.sent,visitor_email_status.neq.sent")

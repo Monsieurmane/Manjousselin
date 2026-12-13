@@ -22,14 +22,19 @@ Deno.serve(async (req) => {
     if (!parsed.success) return json({ error: parsed.error.flatten().fieldErrors }, 400);
     const v = parsed.data;
 
-    const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const url = Deno.env.get("SUPABASE_URL");
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!url || !serviceKey) return json({ error: "Contact service is not configured" }, 503);
+    const supabase = createClient(url, serviceKey);
     const { data: row, error } = await supabase.from("contact_requests").insert({
       name: v.name, email: v.email, project_type: v.project_type, message: v.message,
       ...(v.phone ? { phone: v.phone } : {}),
     }).select("id,name,email,phone,project_type,message,owner_email_status,visitor_email_status,email_attempts").single();
     if (error || !row) { console.error("Insert failed", error); return json({ error: "Save failed" }, 500); }
 
-    const emailed = await deliverContactEmails(supabase, row);
+    let emailed = false;
+    try { emailed = await deliverContactEmails(supabase, row); }
+    catch (error) { console.error("Email attempt failed after request was saved", error); }
     return json({ saved: true, emailed });
   } catch (e) {
     console.error(e);

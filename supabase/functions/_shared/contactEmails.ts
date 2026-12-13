@@ -11,15 +11,15 @@ export type ContactRow = {
 };
 
 const esc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] ?? c));
 
 type Result = { ok: true; id: string | null } | { ok: false; error: string };
 
-async function sendEmail(key: string, payload: Record<string, unknown>): Promise<Result> {
+async function sendEmail(key: string, idempotencyKey: string, payload: Record<string, unknown>): Promise<Result> {
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}`, "Idempotency-Key": idempotencyKey },
       body: JSON.stringify({ from: FROM, ...payload }),
     });
     const text = await res.text();
@@ -38,6 +38,7 @@ async function sendEmail(key: string, payload: Record<string, unknown>): Promise
 }
 
 export async function deliverContactEmails(supabase: SupabaseClient, r: ContactRow) {
+  if (r.owner_email_status === "sent" && r.visitor_email_status === "sent") return true;
   const key = Deno.env.get("RESEND_API_KEY");
   const now = new Date().toISOString();
   if (!key) {
@@ -46,7 +47,8 @@ export async function deliverContactEmails(supabase: SupabaseClient, r: ContactR
     const patch: Record<string, unknown> = { email_attempts: r.email_attempts + 1, last_email_attempt_at: now };
     if (r.owner_email_status !== "sent") Object.assign(patch, { owner_email_status: "failed", owner_email_error: err });
     if (r.visitor_email_status !== "sent") Object.assign(patch, { visitor_email_status: "failed", visitor_email_error: err });
-    await supabase.from("contact_requests").update(patch).eq("id", r.id);
+    const { error } = await supabase.from("contact_requests").update(patch).eq("id", r.id);
+    if (error) console.error("Email status could not be saved", error);
     return false;
   }
 
@@ -57,12 +59,12 @@ export async function deliverContactEmails(supabase: SupabaseClient, r: ContactR
 
   const skip = Promise.resolve(null);
   const [owner, visitor] = await Promise.all([
-    r.owner_email_status === "sent" ? skip : sendEmail(key, {
+    r.owner_email_status === "sent" ? skip : sendEmail(key, `contact/${r.id}/owner`, {
       to: [OWNER_EMAIL], reply_to: r.email,
       subject: `Nouvelle demande de contact — ${r.name}`,
       html: `<h2 style="font-family:Georgia,serif">Nouvelle demande de contact</h2><table>${rows}</table><p style="margin-top:16px">${msg}</p>`,
     }),
-    r.visitor_email_status === "sent" ? skip : sendEmail(key, {
+    r.visitor_email_status === "sent" ? skip : sendEmail(key, `contact/${r.id}/visitor`, {
       to: [r.email], reply_to: OWNER_EMAIL,
       subject: "Votre demande a bien été reçue — MAISON DE DESIGN",
       html: `<div style="font-family:Georgia,serif;color:#222"><p>Bonjour ${esc(r.name)},</p><p>Merci pour votre message. Nous avons bien reçu votre demande et vous répondrons très prochainement.</p><p style="color:#888">Votre message :</p><blockquote style="border-left:2px solid #C5A56A;padding-left:12px;color:#555">${msg}</blockquote><p>Pour un échange plus rapide : WhatsApp +49 155 68 58 00 42</p><p>— MAISON DE DESIGN</p></div>`,
@@ -77,7 +79,10 @@ export async function deliverContactEmails(supabase: SupabaseClient, r: ContactR
     ? { visitor_email_status: "sent", visitor_email_error: null, visitor_email_id: visitor.id }
     : { visitor_email_status: "failed", visitor_email_error: visitor.error });
   const { data: upd, error } = await supabase.from("contact_requests").update(patch).eq("id", r.id).select("id");
-  if (error || !upd?.length) console.error("Status update failed", r.id, JSON.stringify(error), JSON.stringify(patch));
+  if (error || !upd?.length) {
+    console.error("Email status could not be saved", r.id, error);
+    return false;
+  }
 
   return (owner?.ok ?? true) && (visitor?.ok ?? true);
 }
