@@ -3,6 +3,7 @@ import { ArrowDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useState, useEffect } from "react";
+import { ConsultationBooking } from "@/components/ConsultationBooking";
 import hero1 from "@/assets/hero-1.png";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
@@ -83,12 +84,7 @@ export const HeroSection = () => {
           transition={{ duration: 0.8, delay: 1 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
         >
-          <a
-            href="#contact"
-            className="group px-6 sm:px-10 py-3 sm:py-4 bg-primary text-primary-foreground font-body text-[10px] sm:text-xs tracking-[0.2em] uppercase hover:bg-primary/90 transition-all duration-300"
-          >
-            {h.cta1[lang]}
-          </a>
+          <ConsultationBooking className="group h-auto gap-3 rounded-none px-6 sm:px-10 py-3 sm:py-4 bg-primary text-primary-foreground font-body text-[10px] sm:text-xs tracking-[0.2em] uppercase hover:bg-primary/90 transition-all duration-300" />
           <Link
             to="/inspirations"
             className="px-6 sm:px-10 py-3 sm:py-4 border border-foreground/30 text-foreground font-body text-[10px] sm:text-xs tracking-[0.2em] uppercase hover:border-primary hover:text-primary transition-all duration-300"

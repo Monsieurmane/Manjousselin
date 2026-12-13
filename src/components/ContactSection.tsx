@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
 import { contactRequestSchema, saveContactRequest } from "@/lib/contactRequests";
+import { ConsultationBooking } from "@/components/ConsultationBooking";
 
 const emptyForm = { name: "", email: "", phone: "", project_type: "", message: "" };
 const labels = {
@@ -86,6 +87,7 @@ export const ContactSection = () => {
                 </div>
               ))}
             </div>
+            <ConsultationBooking className="h-auto gap-3 rounded-none px-6 md:px-10 py-3 md:py-4 font-body text-[10px] md:text-xs tracking-[0.2em] uppercase" />
           </motion.div>
 
           <motion.form

@@ -1,9 +1,18 @@
 // Sends the owner notification + visitor confirmation for one contact request
 // and records each email's delivery status on the row.
-import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+type StatusClient = {
+  from: (table: "contact_requests") => {
+    update: (patch: Record<string, unknown>) => {
+      eq: (column: string, value: string) => PromiseLike<{ error: unknown }> & {
+        select: (columns: string) => PromiseLike<{ data: { id: string }[] | null; error: unknown }>;
+      };
+    };
+  };
+};
+const runtime = globalThis as typeof globalThis & { Deno: { env: { get: (name: string) => string | undefined } } };
 
 export const OWNER_EMAIL = "consult@manejousselin.com";
-const FROM = Deno.env.get("RESEND_FROM_EMAIL") ?? "MAISON DE DESIGN <onboarding@resend.dev>";
+const FROM = runtime.Deno.env.get("RESEND_FROM_EMAIL") ?? "MAISON DE DESIGN <onboarding@resend.dev>";
 
 export type ContactRow = {
   id: string; name: string; email: string; phone: string | null; project_type: string; message: string;
@@ -37,9 +46,9 @@ async function sendEmail(key: string, idempotencyKey: string, payload: Record<st
   }
 }
 
-export async function deliverContactEmails(supabase: SupabaseClient, r: ContactRow) {
+export async function deliverContactEmails(supabase: StatusClient, r: ContactRow) {
   if (r.owner_email_status === "sent" && r.visitor_email_status === "sent") return true;
-  const key = Deno.env.get("RESEND_API_KEY");
+  const key = runtime.Deno.env.get("RESEND_API_KEY");
   const now = new Date().toISOString();
   if (!key) {
     console.error("RESEND_API_KEY is not configured");
