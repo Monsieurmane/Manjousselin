@@ -8,4 +8,4 @@
 - [ ] Add protected MCP integrations for products, Research articles and materials, with browser-local companion tools; simple accounts without extra profiles selected, deferred while completing the new contact-form request.
 - [x] Create insert-only contact_requests storage and connect the contact form; verify saving and blocked visitor reads.
 - [x] Record separate contact email statuses and provider errors; verified live protected retries and tests for skipping successful recipients.
-- [ ] Add and verify a Cal.com consultation popup using https://cal.com/manejousselin.com/consultation.
+- [x] Add and verify a Cal.com consultation popup using https://cal.com/manejousselin.com/consultation on desktop and mobile.
